@@ -1,0 +1,6 @@
+{
+  "name": "AGNI Academy",
+  "description": "Online college education platform with student verification, anti-skip video learning, server-graded examinations, automated PDF certificates with QR verification, and an admin management portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

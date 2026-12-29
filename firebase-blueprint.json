@@ -1,0 +1,243 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator role document",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "super_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "CollegeDomain": {
+      "title": "CollegeDomain",
+      "description": "Approved institutional email domain for automatic college eligibility",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "domain": { "type": "string", "maxLength": 120 },
+        "collegeName": { "type": "string", "maxLength": 160 },
+        "autoApprove": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "domain", "collegeName", "autoApprove", "active", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Registered college student profile and verification status",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "registerNumber": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-/]+$" },
+        "department": { "type": "string", "maxLength": 80 },
+        "year": { "type": "string", "enum": ["I Year", "II Year", "III Year", "IV Year", "PG"] },
+        "college": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "mobile": { "type": "string", "maxLength": 24 },
+        "emailVerified": { "type": "boolean" },
+        "mobileVerified": { "type": "boolean" },
+        "domainApproved": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "registerNumber", "department", "year", "college", "email", "mobile", "emailVerified", "mobileVerified", "status", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "College course offering with video completion and pass thresholds",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 140 },
+        "department": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 800 },
+        "instructor": { "type": "string", "maxLength": 120 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "signatoryName": { "type": "string", "maxLength": 120 },
+        "signatoryDesignation": { "type": "string", "maxLength": 140 },
+        "videoCompletionThreshold": { "type": "number" },
+        "passingMarksPercent": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "title", "department", "description", "instructor", "videoCompletionThreshold", "passingMarksPercent", "published", "createdAt", "updatedAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Mandatory or optional lecture video attached to a course",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "provider": { "type": "string", "enum": ["youtube", "mp4", "interactive"] },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "durationSeconds": { "type": "number" },
+        "orderIndex": { "type": "number" },
+        "mandatory": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "title", "provider", "durationSeconds", "orderIndex", "mandatory", "createdAt", "updatedAt"]
+    },
+    "VideoProgress": {
+      "title": "VideoProgress",
+      "description": "Individual student lecture watch record with anti-skip max position",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "watchedSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "maxWatchedPosition": { "type": "number" },
+        "completionPercent": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "heartbeatCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "courseId", "videoId", "watchedSeconds", "durationSeconds", "maxWatchedPosition", "completionPercent", "completed", "heartbeatCount", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Multiple choice question bank item (admin-only write)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "prompt": { "type": "string", "maxLength": 600 },
+        "options": { "type": "array", "description": "Exactly 4 answer choices" },
+        "correctOptionIndex": { "type": "number" },
+        "marks": { "type": "number" },
+        "explanation": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "prompt", "options", "correctOptionIndex", "marks", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Online examination configuration per course",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "durationMinutes": { "type": "number" },
+        "passingPercent": { "type": "number" },
+        "questionCount": { "type": "number" },
+        "shuffleQuestions": { "type": "boolean" },
+        "maxAttempts": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "title", "durationMinutes", "passingPercent", "questionCount", "shuffleQuestions", "maxAttempts", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Server-graded online examination attempt record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "registerNumber": { "type": "string", "maxLength": 40 },
+        "department": { "type": "string", "maxLength": 80 },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseName": { "type": "string", "maxLength": 140 },
+        "score": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "passed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["passed", "failed"] },
+        "verificationHash": { "type": "string", "maxLength": 128 },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "courseId", "score", "totalMarks", "percentage", "passed", "status", "verificationHash", "submittedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Private full certificate record owned by student or admin",
+      "type": "object",
+      "properties": {
+        "certificateId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "registerNumber": { "type": "string", "maxLength": 40 },
+        "department": { "type": "string", "maxLength": 80 },
+        "college": { "type": "string", "maxLength": 160 },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseName": { "type": "string", "maxLength": 140 },
+        "marks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "status": { "type": "string", "enum": ["issued", "revoked"] },
+        "emailStatus": { "type": "string", "enum": ["sent", "pending", "failed", "queued_no_key"] },
+        "signatoryName": { "type": "string", "maxLength": 120 },
+        "signatoryDesignation": { "type": "string", "maxLength": 140 },
+        "verificationSignature": { "type": "string", "maxLength": 128 },
+        "issuedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certificateId", "studentId", "studentName", "registerNumber", "courseId", "courseName", "marks", "percentage", "status", "emailStatus", "verificationSignature", "issuedAt"]
+    },
+    "PublicCertificate": {
+      "title": "PublicCertificate",
+      "description": "PII-free public certificate record used strictly for QR verification",
+      "type": "object",
+      "properties": {
+        "certificateId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "registerNumber": { "type": "string", "maxLength": 40 },
+        "courseName": { "type": "string", "maxLength": 140 },
+        "college": { "type": "string", "maxLength": 160 },
+        "percentage": { "type": "number" },
+        "status": { "type": "string", "enum": ["issued", "revoked"] },
+        "signatoryName": { "type": "string", "maxLength": 120 },
+        "signatoryDesignation": { "type": "string", "maxLength": 140 },
+        "issuedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certificateId", "studentName", "registerNumber", "courseName", "percentage", "status", "issuedAt"]
+    },
+    "EmailLog": {
+      "title": "EmailLog",
+      "description": "Certificate email delivery audit record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certificateId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["sent", "pending", "failed", "queued_no_key"] },
+        "provider": { "type": "string", "maxLength": 40 },
+        "messageId": { "type": "string", "maxLength": 120 },
+        "error": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "certificateId", "studentId", "recipientEmail", "subject", "status", "provider", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Admin role allowlist" },
+    "/collegeDomains/{domainId}": { "schema": { "$ref": "#/entities/CollegeDomain" }, "description": "Approved college email domains" },
+    "/students/{studentId}": { "schema": { "$ref": "#/entities/Student" }, "description": "Student profiles with PII isolation" },
+    "/courses/{courseId}": { "schema": { "$ref": "#/entities/Course" }, "description": "Published course catalog" },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/Video" }, "description": "Mandatory lecture video metadata" },
+    "/videoProgress/{progressId}": { "schema": { "$ref": "#/entities/VideoProgress" }, "description": "Student video progress heartbeats" },
+    "/questions/{questionId}": { "schema": { "$ref": "#/entities/Question" }, "description": "Admin-managed MCQ question bank" },
+    "/assessments/{assessmentId}": { "schema": { "$ref": "#/entities/Assessment" }, "description": "Examination settings per course" },
+    "/testAttempts/{attemptId}": { "schema": { "$ref": "#/entities/TestAttempt" }, "description": "Student exam attempts and scores" },
+    "/certificates/{certificateId}": { "schema": { "$ref": "#/entities/Certificate" }, "description": "Private full certificate records" },
+    "/publicCertificates/{certificateId}": { "schema": { "$ref": "#/entities/PublicCertificate" }, "description": "Public QR verification records (no email/phone)" },
+    "/emailLogs/{logId}": { "schema": { "$ref": "#/entities/EmailLog" }, "description": "Certificate email delivery logs" }
+  }
+}
